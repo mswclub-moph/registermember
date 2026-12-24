@@ -1,0 +1,174 @@
+@font-face{font-family:"Anuphan";font-weight:600;font-display:swap;src:url(assets/fonts/anuphan-thai-600-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Anuphan";font-weight:600;font-display:swap;src:url(assets/fonts/anuphan-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2010-2027}
+@font-face{font-family:"Anuphan";font-weight:700;font-display:swap;src:url(assets/fonts/anuphan-thai-700-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Anuphan";font-weight:700;font-display:swap;src:url(assets/fonts/anuphan-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2010-2027}
+@font-face{font-family:"Plex Thai";font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Plex Thai";font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2010-2027}
+@font-face{font-family:"Plex Thai";font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-sans-thai-thai-500-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Plex Thai";font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-sans-thai-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2010-2027}
+@font-face{font-family:"Plex Thai";font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Plex Thai";font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-thai-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2010-2027}
+
+/* สีทั้งหมดมาจากตราชมรม */
+:root{--leaf:#00502f;--teal:#0b6e69;--deep:#07524e;--aqua:#45bfba;--data:#00958d;--sun:#fff100;--rose:#b80064;--ink:#16302a;--muted:#4b645e;--line:#cfe0dc;--field:#79a29b;--bg:#f3f9f8;
+  --head:Anuphan,"Plex Thai",Tahoma,sans-serif;--boy:#00aeef;--woman:#ee008c;--man:#0a0aff;--girl:#c800ff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:90px}
+body{margin:0;font:400 17px/1.65 "Plex Thai",Tahoma,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--leaf);line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:27px}h3{font-size:20px;font-weight:600}
+h2:focus{outline:none}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+strong{font-weight:600}
+:focus-visible{outline:3px solid var(--man);outline-offset:2px}
+.lead{color:var(--muted);margin:6px 0 24px}
+
+/* ส่วนหัว */
+.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.site>div{max-width:1240px;margin:auto;padding:10px 24px;display:flex;align-items:center;gap:14px}
+.site img{height:58px;width:58px}
+.site strong{font:600 17px/1.35 var(--head);color:var(--leaf);flex:1}
+.site strong small{display:block;font:400 15px/1.35 "Plex Thai",Tahoma,sans-serif;color:var(--muted)}
+.site nav{display:flex;gap:4px}
+.site nav a{padding:10px 16px;min-height:46px;border-radius:10px;text-decoration:none;font-weight:500;color:var(--ink);white-space:nowrap}
+.site nav a:hover{background:var(--bg)}
+.site nav a[aria-current]{background:var(--teal);color:#fff}
+
+/* แผงซ้าย: ซุ้มโค้งสีเหลืองจากตราชมรม */
+.page{max-width:1240px;margin:0 auto;padding:28px 24px 72px;display:grid;grid-template-columns:350px minmax(0,1fr);gap:28px;align-items:start}
+.club{background:var(--deep);color:#fff;border-radius:18px;overflow:hidden;position:sticky;top:104px;padding:30px 28px 0}
+.club h1{color:#fff}
+.club>p{color:#d8efec;margin-top:10px}
+.club dl{margin:20px 0 0;display:grid;gap:12px}
+.club dt{color:#bfe3df;font-size:15px}
+.club dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.club dd.fee{font:700 28px/1.3 var(--head);color:var(--sun)}
+.club a{color:#fff}
+.gate{display:block;width:100%;max-width:270px;height:auto;margin:26px auto 28px}
+.work{min-width:0;max-width:760px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px clamp(18px,4vw,40px) 34px}
+.sheet+.sheet{margin-top:20px}
+
+/* ความคืบหน้า: คน 4 คนยืนบนก้อนหินตามตราชมรม */
+.people{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid var(--aqua)}
+.people li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#bccfcb;text-align:center}
+.people span{order:-1;font-size:15px;line-height:1.35;color:var(--muted);margin-bottom:8px}
+.people svg{height:88px;width:auto;display:block;transition:color .25s}
+.people .stone{fill:#d7e6e3;transition:fill .25s}
+.people .on .stone{fill:var(--aqua)}
+.people .on:nth-child(1){color:var(--boy)}.people .on:nth-child(2){color:var(--woman)}
+.people .on:nth-child(3){color:var(--man)}.people .on:nth-child(4){color:var(--girl)}
+.people [aria-current] span{color:var(--leaf);font-weight:600}
+
+/* แบบฟอร์ม */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 16px}
+.f{grid-column:span 6;min-width:0;display:block}
+.f.w3{grid-column:span 3}.f.w2{grid-column:span 2}.f.w4{grid-column:span 4}
+label,.lab{display:block;font-weight:500;margin-bottom:6px}
+.opt{font-weight:400;color:var(--muted)}
+input:not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea{width:100%;font:inherit;color:inherit;padding:11px 14px;min-height:52px;border:1.5px solid var(--field);border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
+select{appearance:none;padding-right:42px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230b6e69' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 5.5 5.5 5.5-5.5'/%3E%3C/svg%3E") no-repeat right 16px center}
+select:disabled{background-color:#edf4f3;color:#6a807a;border-color:#b9cdc9}
+input:not([type=radio]):not([type=checkbox]):focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px #bfe9e5}
+input[readonly]{background:#edf4f3}
+[aria-invalid=true]{border-color:var(--rose)!important}
+.err{color:var(--rose);font-weight:500;font-size:15.5px;margin:6px 0 0}
+.hint{color:var(--muted);font-size:15.5px;margin:6px 0 0}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-weight:500;margin-bottom:6px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choices label,.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;padding:11px 16px;min-height:52px;background:#fff;border:1.5px solid var(--field);border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s}
+.choices label:hover,.check:hover{border-color:var(--teal)}
+.choices label:has(:checked),.check:has(:checked){border-color:var(--teal);background:#e3f4f2;font-weight:500}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:var(--teal)}
+.other{margin-top:12px}
+.birth{display:grid;grid-template-columns:1fr 1.7fr 1.3fr;gap:10px}
+@media(max-width:560px){.birth{gap:8px}.birth select{padding-left:10px;padding-right:28px;background-position:right 9px center}}
+.statement{background:#fffde0;border-radius:12px;padding:20px 22px;margin-bottom:24px}
+.statement p:last-child{margin:0}
+.stack>*+*{margin-top:22px}
+.zone{display:inline-block;background:#e3f4f2;color:var(--leaf);font-weight:600;padding:12px 16px;border-radius:10px;min-height:52px;width:100%}
+
+/* ปุ่ม */
+.bar{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+button,.btn{font:600 17px/1.45 "Plex Thai",Tahoma,sans-serif;min-height:52px;padding:12px 26px;border-radius:10px;border:1.5px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;transition:background .15s,color .15s}
+button:hover,.btn:hover{background:var(--leaf);border-color:var(--leaf)}
+button:active{transform:translateY(1px)}
+button.plain,.btn.plain{background:#fff;color:var(--teal)}button.plain:hover,.btn.plain:hover{background:#e3f4f2;color:var(--leaf);border-color:var(--teal)}
+button.danger{background:#fff;color:var(--rose);border-color:var(--rose)}button.danger:hover{background:#fdeaf4}
+button.small{min-height:44px;padding:8px 16px;font-size:16px}
+button:disabled{opacity:.6;cursor:wait}
+
+.pay{background:var(--bg);padding:20px 22px;border-radius:12px;margin-bottom:22px}
+.pay .no{font:700 28px/1.4 var(--head);color:var(--leaf);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-variant-numeric:tabular-nums}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file label{border:2px dashed var(--field);background:#fff;border-radius:12px;padding:24px;text-align:center;cursor:pointer;margin:0;color:var(--teal)}
+.file label:hover{background:#e3f4f2}
+.file input:focus-visible+label{outline:3px solid var(--man);outline-offset:2px}
+.file img{display:block;max-height:240px;max-width:100%;margin:0 auto 10px;border-radius:6px}
+dl.sum{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:10px 18px;margin:0}
+.sum dt{color:var(--muted)}.sum dd{margin:0;overflow-wrap:anywhere}
+.alert{background:#fdeaf4;color:#7d0045;border-radius:12px;padding:14px 18px;margin:18px 0 0}
+.good{background:#e0f5ee;color:var(--leaf);border-radius:12px;padding:14px 18px;margin:0 0 20px}
+.big{font:700 36px/1.35 var(--head);color:var(--leaf);overflow-wrap:anywhere}
+.tag{display:inline-block;padding:3px 12px;border-radius:20px;font-weight:500;font-size:15px;color:var(--ink);background:#e3e3e3;white-space:nowrap}
+.tag[data-s="รอชำระเงิน"]{background:#fff59a}.tag[data-s="รอตรวจสอบสลิป"]{background:#c4e8fb}.tag[data-s="ขอสลิปใหม่"]{background:#fbcfe4}.tag[data-s="อนุมัติแล้ว"]{background:#c3ecdf}
+.rules ul{margin:6px 0 20px;padding:0;list-style:none}
+.rules li{display:grid;grid-template-columns:2.6em 1fr;padding:9px 0;border-top:1px solid #e2eeeb}
+.rules li:first-child{border:0}
+.rules li b{font-weight:500;color:var(--teal)}
+.rules h3{margin-top:26px}
+.foot{max-width:1240px;margin:0 auto;padding:18px 24px 34px;border-top:1px solid var(--line);display:flex;gap:8px 26px;flex-wrap:wrap;font-size:16px;color:var(--muted)}
+.choices.col{flex-direction:column}.choices.col label{align-items:flex-start}.choices.col small{display:block;font-weight:400;font-size:15.5px;color:var(--muted)}
+.text h3{margin:26px 0 8px}.text ul{margin:0 0 12px;padding-left:1.3em}.text li{margin:4px 0}
+details.sheet>summary{cursor:pointer;font:700 24px/1.4 var(--head);color:var(--leaf);min-height:44px}
+details.sheet>summary::marker{color:var(--teal);font-size:18px}
+.trap{position:absolute;left:-9999px}
+.track{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.track li{position:relative;padding:26px 8px 0 0;font-weight:500;color:var(--muted);line-height:1.4}
+.track li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #b9cdc9;z-index:1}
+.track li:not(:last-child)::after{content:"";position:absolute;top:6.5px;left:14px;right:0;height:3px;background:#d7e6e3}
+.track .ok{color:var(--ink)}.track .ok::before{background:var(--teal);border-color:var(--teal)}.track .ok:not(:last-child)::after{background:var(--teal)}
+.track .now{color:var(--leaf)}.track .now::before{background:var(--sun);border-color:var(--teal)}
+.track small{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.flip{display:block;width:100%;max-width:560px;padding:0;border:0;border-radius:18px;background:none;perspective:1400px}
+.flip:hover{background:none}
+.flip span{display:grid;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1)}
+.flip.back span{transform:rotateY(180deg)}
+.flip img{grid-area:1/1;display:block;width:100%;height:auto;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 26px rgba(0,60,45,.2)}
+.flip img:last-child{transform:rotateY(180deg)}
+.sides{display:inline-flex;background:#e3f4f2;border-radius:10px;padding:4px;margin-bottom:16px}
+.sides button{min-height:44px;padding:8px 20px;border:0;background:none;color:var(--teal);border-radius:8px;font-size:16px}
+.sides button[aria-pressed=true]{background:#fff;color:var(--leaf);box-shadow:0 1px 4px rgba(0,60,45,.2)}
+/* รูปถ่าย: ลากและย่อขยายให้พอดีกรอบ */
+.photo{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.photo canvas{width:150px;height:200px;border-radius:12px;background:#e3f4f2;touch-action:none;cursor:grab;flex:none}
+.photo canvas:active{cursor:grabbing}
+.photo>div{flex:1 1 230px}
+.photo input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.photo .pick{display:inline-block;margin:0 0 8px;padding:10px 20px;border:1.5px solid var(--teal);border-radius:10px;color:var(--teal);font-weight:600;cursor:pointer;background:#fff}
+.photo .pick:hover{background:#e3f4f2}.photo input:focus-visible+.pick{outline:3px solid var(--man);outline-offset:2px}
+.photo input[type=range]{width:100%;min-height:44px;padding:0!important;border:0!important;accent-color:var(--teal);background:none!important}
+
+@media(max-width:960px){
+  .page{grid-template-columns:1fr;padding:16px 16px 56px;gap:16px}
+  .club{position:static;padding:22px 20px 20px}.club h1{font-size:26px}
+  .club .gate,.club .prep{display:none}
+  .club dl{grid-template-columns:auto 1fr;gap:4px 28px}
+  .work{max-width:none}
+  .site>div{flex-wrap:wrap;padding:10px 16px;gap:8px 12px}
+  .site img{height:48px;width:48px}.site strong{font-size:16px;flex:1 1 200px}
+  .site nav{width:100%}.site nav a{flex:1;text-align:center}
+}
+@media(max-width:560px){
+  .site nav a{padding:10px 4px;font-size:15.5px}
+  .club dl{grid-template-columns:1fr;gap:10px}
+  h2{font-size:24px}
+  .f.w3,.f.w4,.f.w2{grid-column:span 6}
+  .people svg{height:70px}.people span{font-size:14px}
+  .bar button,.bar .btn{flex:1 1 auto;text-align:center}
+  dl.sum{grid-template-columns:1fr;gap:0}.sum dd{margin-bottom:12px}
+  .track{grid-template-columns:1fr;gap:14px}.track li{padding:0 0 0 30px}.track li:not(:last-child)::after{left:6.5px;top:14px;right:auto;width:3px;height:calc(100% + 4px)}.track li::before{top:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
