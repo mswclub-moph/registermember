@@ -178,3 +178,5 @@ details.sheet>summary::marker{color:var(--teal);font-size:18px}
 .bankicon{display:grid;place-items:center;border:1px solid var(--line,#cfe3df)}
 .bankicon svg{width:26px;height:26px;fill:none;stroke:var(--leaf);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .paynote{margin:14px 0 0;padding-top:12px;border-top:1px solid #cfe3df;overflow-wrap:anywhere}
+@media(max-width:480px){.site nav a{padding:10px 3px;font-size:14.5px}}
+@media(max-width:369px){.site nav a{padding:10px 2px;font-size:13.5px}}
