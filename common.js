@@ -128,7 +128,13 @@ function paymentBox(box, c) {
   box.replaceChildren(
     el('p', {}, 'โอนค่าสมัครสมาชิก ', el('strong', {}, baht(c.fee))),
     el('div', { className: 'no' }, el('span', {}, c.accountNo), copy),
-    el('div', {}, c.bankName), el('div', {}, 'ชื่อบัญชี ' + c.accountName));
+    el('div', { className: 'bank' }, c.bankLogo ? el('img', { src: c.bankLogo, alt: '' }) : bankIcon(), el('div', {}, el('strong', {}, c.bankName), el('div', {}, 'ชื่อบัญชี ' + c.accountName))),
+    c.accountNote ? el('p', { className: 'paynote' }, el('strong', {}, 'หมายเหตุ '), c.accountNote) : '');
+}
+function bankIcon() {
+  var s = el('span', { className: 'bankicon' });
+  s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg>';
+  return s;
 }
 function baht(n) { return Number(n).toLocaleString('th-TH') + ' บาท'; }
 

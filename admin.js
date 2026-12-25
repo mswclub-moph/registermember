@@ -358,13 +358,14 @@
   });
 
   /* ---------- บัญชีรับโอน: แก้ไข > ดูสิ่งที่ผู้สมัครจะเห็น > ยืนยัน ---------- */
-  var BF = ['bFee', 'bBank', 'bOther', 'bName', 'bNo'], OTHER_BANK = 'อื่น ๆ', bankNew = null;
+  var BF = ['bFee', 'bBank', 'bOther', 'bName', 'bNo', 'bNote', 'bLogo'], bankLogo = '', OTHER_BANK = 'อื่น ๆ', bankNew = null;
   async function bankView() {
     var note = $('#bankLoad'); note.hidden = false; note.textContent = 'กำลังโหลด'; $('#bankBox').hidden = true;
     var d; try { d = await call('adminBank'); } catch (e) { note.textContent = e.message; return; }
     note.hidden = true; $('#bankBox').hidden = false;
+    if (Array.from($('#bBank').options).some(function (o) { return o.value === 'ธนาคาร' + d.bankName; })) d.bankName = 'ธนาคาร' + d.bankName; // เดิมพิมพ์แค่ กรุงไทย
     var listed = Array.from($('#bBank').options).some(function (o) { return o.value === d.bankName; });
-    $('#bFee').value = d.fee; $('#bBank').value = listed ? d.bankName : OTHER_BANK; $('#bOther').value = listed ? '' : d.bankName; $('#bName').value = d.accountName; $('#bNo').value = d.accountNo; $('#bActive').checked = d.active;
+    $('#bFee').value = d.fee; $('#bBank').value = listed ? d.bankName : OTHER_BANK; $('#bOther').value = listed ? '' : d.bankName; $('#bName').value = d.accountName; $('#bNo').value = d.accountNo; $('#bActive').checked = d.active; $('#bNote').value = d.accountNote || ''; setLogo(d.bankLogo || '');
     BF.forEach(function (n) { setError(n, '', $('#bankView')); }); showAlert($('#bAlert'), ''); otherBank();
     $('#bankState').textContent = d.ready ? 'กำลังเปิดรับโอน' : d.accountNo ? 'ปิดรับโอนอยู่' : 'ยังไม่มีบัญชีรับโอน';
     $('#bankText').textContent = d.ready ? 'ผู้สมัครเห็นบัญชีนี้และต้องแนบสลิปก่อนส่งใบสมัคร' : 'ผู้สมัครส่งใบสมัครได้ แต่ยังไม่ต้องโอนเงิน สถานะเป็น "รอชำระเงิน"';
@@ -374,12 +375,32 @@
     into($('#bankLog'), d.history.map(function (h) { return el('li', {}, el('strong', {}, h.at), ' โดย ' + h.by, ...h.detail.split('\n').map(function (t) { return el('div', {}, t); })); }));
   }
   function otherBank() { $('#bOtherBox').hidden = $('#bBank').value !== OTHER_BANK; }
-  $('#bBank').onchange = otherBank;
+  function setLogo(src) {
+    bankLogo = src; $('#bLogoImg').hidden = $('#bLogoDel').hidden = !src; if (src) $('#bLogoImg').src = src; else $('#bLogoImg').removeAttribute('src');
+    $('#bLogoPick').textContent = src ? 'เปลี่ยนโลโก้' : 'เลือกภาพโลโก้';
+  }
+  $('#bLogoDel').onclick = function () { setLogo(''); setError('bLogo', '', $('#bankView')); };
+  // ย่อภาพในเครื่องก่อนส่ง เพราะเก็บไว้ในเซลล์ของชีต
+  $('#bLogo').onchange = async function () {
+    var f = this.files[0], root = $('#bankView'), url; if (!f) return; setError('bLogo', '', root);
+    try {
+      url = URL.createObjectURL(f); var img = new Image(); img.src = url; await img.decode();
+      var out = '';
+      [[160, 'image/png'], [112, 'image/png'], [160, 'image/jpeg'], [96, 'image/jpeg']].some(function (t) {
+        var k = Math.min(1, t[0] / Math.max(img.naturalWidth, img.naturalHeight)), c = el('canvas', { width: Math.max(1, Math.round(img.naturalWidth * k)), height: Math.max(1, Math.round(img.naturalHeight * k)) }), g = c.getContext('2d');
+        if (t[1] === 'image/jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); }
+        g.drawImage(img, 0, 0, c.width, c.height); out = c.toDataURL(t[1], .88); return out.length <= 40000;
+      });
+      setLogo(out);
+    } catch (e) { setError('bLogo', 'เปิดภาพนี้ไม่ได้ ใช้ไฟล์ PNG หรือ JPG', root); }
+    if (url) URL.revokeObjectURL(url); this.value = '';
+  };
+  $('#bBank').onchange = function () { otherBank(); setLogo(''); }; // กันโลโก้ไม่ตรงกับธนาคารใหม่
   $('#bankForm').addEventListener('input', function (ev) { if (ev.target.name) setError(ev.target.name, '', this); });
   $('#bankForm').addEventListener('submit', function (ev) {
     ev.preventDefault(); $('#bankDone').hidden = true; showAlert($('#bAlert'), '');
     var root = $('#bankView'), other = $('#bBank').value === OTHER_BANK, on = $('#bActive').checked, no = $('#bNo').value.trim(), n = digits(no).length, first = null;
-    var d = { fee: $('#bFee').value.replace(/[,\s]/g, ''), bankName: (other ? $('#bOther').value : $('#bBank').value).trim(), accountName: $('#bName').value.trim(), accountNo: no, active: on };
+    var d = { fee: $('#bFee').value.replace(/[,\s]/g, ''), bankName: (other ? $('#bOther').value : $('#bBank').value).trim(), accountName: $('#bName').value.trim(), accountNo: no, accountNote: $('#bNote').value.trim(), bankLogo: bankLogo, active: on };
     var need = on || d.bankName || d.accountName || no;
     [['bFee', Number(d.fee) > 0 ? '' : 'กรอกค่าสมัครเป็นตัวเลขมากกว่า 0'], ['bBank', need && !d.bankName && !other ? 'เลือกธนาคาร' : ''], ['bOther', need && other && !d.bankName ? 'กรอกชื่อธนาคาร' : ''], ['bName', need && !d.accountName ? 'กรอกชื่อบัญชี' : ''],
       ['bNo', need && (/[^\d\- ]/.test(no) || n < 10 || n > 15) ? 'เลขที่บัญชีต้องเป็นตัวเลข 10-15 หลัก' : '']].forEach(function (x) { setError(x[0], x[1], root); if (x[1] && !first) first = x[0]; });

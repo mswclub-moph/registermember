@@ -149,3 +149,7 @@ tfoot td{font-weight:600;border-top:2px solid var(--teal);border-bottom:0}
 #bankLog li{overflow-wrap:anywhere}
 @media(max-width:1000px){.bankgrid{grid-template-columns:minmax(0,1fr)}}
 .bankgrid>*,.bankgrid .box2{grid-column:auto;min-width:0}
+.logopick{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px;position:relative}
+.logopick img{width:56px;height:56px;object-fit:contain;border:1px solid #cfe3df;border-radius:10px;background:#fff}
+.logopick .sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.logopick .sr:focus-visible+label{outline:3px solid #0b6e69;outline-offset:3px}

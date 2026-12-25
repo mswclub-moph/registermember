@@ -172,3 +172,9 @@ details.sheet>summary::marker{color:var(--teal);font-size:18px}
   .track{grid-template-columns:1fr;gap:14px}.track li{padding:0 0 0 30px}.track li:not(:last-child)::after{left:6.5px;top:14px;right:auto;width:3px;height:calc(100% + 4px)}.track li::before{top:4px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.bank{display:flex;gap:14px;align-items:center;margin-top:8px}
+.bank img,.bankicon{flex:none;width:48px;height:48px;border-radius:10px;object-fit:contain;background:#fff}
+.bankicon{display:grid;place-items:center;border:1px solid var(--line,#cfe3df)}
+.bankicon svg{width:26px;height:26px;fill:none;stroke:var(--leaf);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.paynote{margin:14px 0 0;padding-top:12px;border-top:1px solid #cfe3df;overflow-wrap:anywhere}
