@@ -21,13 +21,13 @@
   function signedOut() {
     remember(null); rows = []; mails = null; hos = null; $$('dialog').forEach(function (d) { if (d.open) d.close(); });
     $('#rows').replaceChildren(); $('#latest').replaceChildren(); $('#mailRows').replaceChildren(); $('#hosRows').replaceChildren();
-    $('#app').hidden = true; $('#login').hidden = false; $('#askForm').hidden = false; $('#codeForm').hidden = true;
+    $('#app').hidden = true; $('#manual').hidden = true; $('#manual').removeAttribute('href'); $('#login').hidden = false; $('#askForm').hidden = false; $('#codeForm').hidden = true;
   }
   async function load() {
     showAlert($('#alert'), '');
     try {
       info = await call('adminList'); rows = info.rows; mails = null; hos = null;
-      $('#login').hidden = true; $('#app').hidden = false; $('#me').textContent = info.name || info.email;
+      $('#login').hidden = true; $('#app').hidden = false; $('#me').textContent = info.name || info.email; $('#manual').hidden = !info.manual; if (info.manual) $('#manual').href = info.manual;
       $$('.side [data-v]').forEach(function (b) { b.hidden = !can(b.dataset.v); });
       if (!can(view)) view = 'home';
       go(view);

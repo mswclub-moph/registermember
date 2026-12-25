@@ -156,3 +156,4 @@ tfoot td{font-weight:600;border-top:2px solid var(--teal);border-bottom:0}
 .side .manual{text-decoration:none;border-radius:10px;font-size:inherit}
 @media(min-width:961px){.side{overflow-y:auto}}
 @media(min-width:961px) and (max-height:800px){.side{padding:14px 14px 10px;gap:0}.side .brand{padding-bottom:10px}.side button,.side .manual{min-height:42px;padding:7px 14px}.side .who{padding-top:6px}}
+.side .manual[hidden]{display:none}
